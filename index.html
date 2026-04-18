@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tate Game — Isometric</title>
+    <link rel="stylesheet" href="/src/styles/app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud">
+        <h1>Isometric grid</h1>
+        <section class="stats-bar" aria-label="City parameters">
+          <div class="stat">
+            <span class="stat-label">Food</span>
+            <span id="stat-food" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Population</span>
+            <span id="stat-population" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Power</span>
+            <span id="stat-power" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Happiness</span>
+            <span id="stat-happiness" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Expeditions</span>
+            <span id="stat-expeditions" class="stat-value">0</span>
+          </div>
+        </section>
+        <p class="hint">
+          Patchy red / green / blue map (green most common). Hover for outline. WASD pans; scroll wheel zooms toward the cursor. Esc pauses.
+        </p>
+      </header>
+      <div class="game-surface">
+        <canvas id="world" width="1200" height="800" aria-label="Isometric tile grid"></canvas>
+        <div class="play-toolbar">
+          <div class="turn-counter" aria-live="polite">
+            <span class="turn-counter-label">Turn</span>
+            <span id="turn-count" class="turn-counter-value">1</span>
+          </div>
+          <button type="button" id="btn-end-turn" class="btn btn-primary">End turn</button>
+        </div>
+      </div>
+    </div>
+    <div
+      id="pause-overlay"
+      class="pause-overlay is-hidden"
+      aria-hidden="true"
+    >
+      <div
+        class="pause-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pause-title"
+      >
+        <h2 id="pause-title" class="pause-title">Paused</h2>
+        <div class="pause-actions">
+          <button type="button" id="btn-reset-game" class="btn btn-danger">Reset game</button>
+          <button type="button" id="btn-resume" class="btn btn-secondary">Resume</button>
+        </div>
+        <p class="pause-hint">Press Esc to resume</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
